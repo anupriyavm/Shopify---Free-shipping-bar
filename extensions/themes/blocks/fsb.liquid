@@ -1,0 +1,83 @@
+<link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Lato&family=Roboto&family=Josefin+Sans&family=Lobster&family=Open+Sans&family=Poiret+One&family=Dancing+Script&family=Bangers&family=Playfair+Display&family=Chewy&family=Quicksand&family=Great+Vibes&family=Righteous&family=Crafty+Girls&family=Mystery+Quest&family=Montserrat&family=Oswald&family=Unica+One&family=Mulish&family=Raleway&family=Carter+One&family=Varela+Round&family=Julius+Sans+One&display=swap"
+        />
+
+{% if shop.metafields.custom.free_shipping_settings_v2.value.activated == true %}
+{% assign fn = shop.metafields.custom.free_shipping_settings_v2.value.fontName %}
+{% assign bg = shop.metafields.custom.free_shipping_settings_v2.value.bgColor %}
+{% assign gm = shop.metafields.custom.free_shipping_settings_v2.value.GoalMsg %}
+{% assign im = shop.metafields.custom.free_shipping_settings_v2.value.initMsg %}
+{% assign eim = shop.metafields.custom.free_shipping_settings_v2.value.eInitMsg %}
+{% assign pm = shop.metafields.custom.free_shipping_settings_v2.value.progMsg %}
+{% assign epm = shop.metafields.custom.free_shipping_settings_v2.value.eProgMsg %}
+{% assign v = shop.metafields.custom.free_shipping_settings_v2.value.value %}
+{% assign fs = shop.metafields.custom.free_shipping_settings_v2.value.fSize %}
+{% assign fc = shop.metafields.custom.free_shipping_settings_v2.value.fontColor %}
+{% assign sp = shop.metafields.custom.free_shipping_settings_v2.value.spColor %}
+{% assign cart_dollars = cart.total_price | divided_by: 100 %}
+
+{% if cart_dollars == 0 %}
+    {%assign finalmsg = im%}
+    {%assign efinalmsg= eim%}
+    {% assign value = '$' | append: v %}
+
+{% elsif cart_dollars < v%}
+    {%assign finalmsg =pm%}
+    {%assign efinalmsg =epm%}
+    {% assign va = v | minus: 1 %}
+    {% assign value = '$' | append: va %}
+{% else %} 
+    {%assign finalmsg =gm%}
+    {%assign efinalmsg=""%} 
+    {% assign value= ""%}
+{% endif %}
+
+
+<s-box  border= "base" gap="base" padding="base">
+          <div 
+            style="
+              background-color:{{bg}};
+              padding: 12px;
+              border: 2px solid #000;
+              margin: 0 auto;
+              text-align: center;
+            "
+            class="divclass"
+          >
+              <span
+                style="
+                  font-family:{{fn}};
+                  color: {{fc}};
+                  font-size: {{fs}}px;
+                "
+              >
+                {{ finalmsg }}
+                <span
+                  style="
+                    font-family:{{fn}};
+                    color:{{sp}};
+                    font-size:{{fs}}px;
+                  "
+                >
+                  {{value}}
+                </span>
+                {{efinalmsg}}
+              </span>
+
+          </div>
+        </s-box> 
+       
+{% endif %}
+{% schema %}
+{
+  "name": "Free Shipping Bar",
+  "target": "head"
+  
+}
+
+{% endschema %} 
+
+
+
+
