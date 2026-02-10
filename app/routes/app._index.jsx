@@ -59,7 +59,6 @@ export const action = async ({ request }) => {
   const incomingData = await request.json();
   const { admin } = await authenticate.admin(request);
 
-  // 1️⃣ Get existing metafield
   const existingResponse = await admin.graphql(`
     query {
       shop {
